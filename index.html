@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MercadoEnVivo Lima — Planificador UX/UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior de navegación entre los 3 segmentos HCI -->
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <span class="brand-badge">HCI · Lima</span>
+      <div>
+        <h1 class="brand-title">MercadoEnVivo</h1>
+        <p class="brand-subtitle">Planificación inteligente, rutas y presupuesto (S/)</p>
+      </div>
+    </div>
+
+    <nav class="segment-tabs" role="tablist" aria-label="Selector de vistas por segmento de usuario">
+      <button
+        type="button"
+        class="tab-btn active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="view-segment-1"
+        data-target="view-segment-1"
+        id="tab-1"
+      >
+        <span class="tab-tag">Segmento 1 · Jóvenes</span>
+        <span class="tab-name">1. Planificador Semanal</span>
+      </button>
+
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="view-segment-2"
+        data-target="view-segment-2"
+        id="tab-2"
+      >
+        <span class="tab-tag">Segmento 2 · Trabajadores</span>
+        <span class="tab-name">2. Compra y Estacionamiento</span>
+      </button>
+
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="view-segment-3"
+        data-target="view-segment-3"
+        id="tab-3"
+      >
+        <span class="tab-tag">Segmento 3 · Adultos Mayores</span>
+        <span class="tab-name">3. Modo Accesible</span>
+      </button>
+    </nav>
+
+    <div class="topbar-status" aria-live="polite">
+      <span class="sync-dot" title="Persistencia local activa"></span>
+      <span id="global-market-pill">Mercado: Cargando...</span>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- =================================================================== -->
+    <!-- PANTALLA 1: PLANIFICADOR SEMANAL Y LUGARES (SEGMENTO 1 - JÓVENES)   -->
+    <!-- =================================================================== -->
+    <section id="view-segment-1" class="view-panel active" role="tabpanel" aria-labelledby="tab-1">
+      <div class="welcome-banner">
+        <div>
+          <span class="mode-pill">MODO SEMANAL SELECCIONADO</span>
+          <h2>Bienvenido a tu planificador de mercado en Lima</h2>
+          <p>Selecciona tus gustos, días de la semana, ingredientes en casa y compara mercados con ruta y costo separado.</p>
+        </div>
+        <div id="budget-indicator" class="budget-status status-ok" role="status" aria-live="polite">
+          <div class="status-header">
+            <span class="status-icon" id="budget-status-icon">✓</span>
+            <strong id="budget-status-title">No excede presupuesto</strong>
+          </div>
+          <p id="budget-status-detail">Te quedan S/ 0.00 disponibles para tu semana.</p>
+        </div>
+      </div>
+
+      <div class="grid-s1">
+        <!-- Columna izquierda: Configuración de días, gustos, presupuesto e ingredientes -->
+        <div class="stack-col">
+          <!-- Presupuesto editable -->
+          <article class="card">
+            <div class="card-header">
+              <h3>Presupuesto Semanal (S/)</h3>
+              <span class="badge-neutral">Moneda: Soles</span>
+            </div>
+            <div class="budget-input-group">
+              <label for="budget-input" class="input-label">Monto máximo para compras:</label>
+              <div class="currency-field">
+                <span class="currency-prefix">S/</span>
+                <input
+                  type="number"
+                  id="budget-input"
+                  min="10"
+                  max="2000"
+                  step="5"
+                  value="120"
+                  aria-label="Presupuesto semanal en soles"
+                />
+              </div>
+            </div>
+            <div class="cost-breakdown-mini">
+              <div class="breakdown-row">
+                <span>Compras de recetas:</span>
+                <strong id="s1-groceries-cost">S/ 0.00</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Estacionamiento (separado):</span>
+                <strong id="s1-parking-cost">S/ 0.00</strong>
+              </div>
+              <div class="breakdown-row total-row">
+                <span>Costo Total Estimado:</span>
+                <strong id="s1-total-cost">S/ 0.00</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Selector de días de la semana -->
+          <article class="card">
+            <div class="card-header">
+              <h3>Días de la Semana</h3>
+              <span class="badge-info" id="selected-days-count">5 días activos</span>
+            </div>
+            <p class="helper-text">Marca los días que cocinarás esta semana:</p>
+            <div class="days-grid" id="days-selector">
+              <label class="day-chip"><input type="checkbox" value="Lunes" checked /> <span>Lunes</span></label>
+              <label class="day-chip"><input type="checkbox" value="Martes" checked /> <span>Martes</span></label>
+              <label class="day-chip"><input type="checkbox" value="Miércoles" checked /> <span>Miércoles</span></label>
+              <label class="day-chip"><input type="checkbox" value="Jueves" checked /> <span>Jueves</span></label>
+              <label class="day-chip"><input type="checkbox" value="Viernes" checked /> <span>Viernes</span></label>
+              <label class="day-chip"><input type="checkbox" value="Sábado" /> <span>Sábado</span></label>
+              <label class="day-chip"><input type="checkbox" value="Domingo" /> <span>Domingo</span></label>
+            </div>
+          </article>
+
+          <!-- Gustos / Preferencias -->
+          <article class="card">
+            <div class="card-header">
+              <h3>Mis Gustos y Estilo</h3>
+              <button type="button" class="btn-link" id="clear-tastes-btn">Ver todos</button>
+            </div>
+            <div class="tastes-container" id="tastes-selector"></div>
+          </article>
+
+          <!-- Con mis ingredientes disponibles -->
+          <article class="card">
+            <div class="card-header">
+              <h3>Con mis ingredientes disponibles</h3>
+              <span class="badge-neutral">Descuenta del carrito</span>
+            </div>
+            <p class="helper-text">Marca lo que ya tienes en tu cocina para no comprarlo de nuevo:</p>
+            <ul class="pantry-list" id="pantry-list"></ul>
+            <form id="add-pantry-form" class="inline-form">
+              <input
+                type="text"
+                id="new-pantry-input"
+                placeholder="Ej. Cebolla china, limón..."
+                aria-label="Agregar ingrediente disponible"
+              />
+              <button type="submit" class="btn-secondary">+ Agregar</button>
+            </form>
+          </article>
+        </div>
+
+        <!-- Columna derecha: Lugares + Rutas + Recetas recomendadas -->
+        <div class="stack-col">
+          <!-- Sección Lugares -->
+          <article class="card">
+            <div class="card-header">
+              <h3>Sección Lugares — Mercados y Rutas en Lima</h3>
+              <span class="badge-info">Costo de cochera separado</span>
+            </div>
+            <p class="helper-text">Elige dónde comprar según distancia, ruta, descuentos y tarifa de estacionamiento:</p>
+            <div class="markets-grid" id="s1-markets-list"></div>
+          </article>
+
+          <!-- Selección de recetas según gustos -->
+          <article class="card">
+            <div class="card-header">
+              <h3>Recetas Sugeridas para tu Semana</h3>
+              <span class="badge-neutral" id="selected-recipes-count">0 seleccionadas</span>
+            </div>
+            <div class="recipes-grid" id="s1-recipes-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 2: COMPRA EN TIENDA Y ESTACIONAMIENTO (SEGMENTO 2)         -->
+    <!-- =================================================================== -->
+    <section id="view-segment-2" class="view-panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+      <div class="section-intro">
+        <div>
+          <span class="mode-pill secondary">MODO RÁPIDO EN TIENDA · EJECUTIVO</span>
+          <h2>Compra en Tienda, Ruta y Estacionamiento</h2>
+          <p>Optimizado para compras ágiles después del trabajo: control de cochera por separado y lista ordenada por pasillos.</p>
+        </div>
+        <div class="quick-kpis">
+          <div class="kpi-box">
+            <span class="kpi-label">Compras</span>
+            <strong class="kpi-val" id="s2-groceries-kpi">S/ 0.00</strong>
+          </div>
+          <div class="kpi-box parking-kpi">
+            <span class="kpi-label">Estacionamiento</span>
+            <strong class="kpi-val" id="s2-parking-kpi">S/ 0.00</strong>
+          </div>
+          <div class="kpi-box total-kpi">
+            <span class="kpi-label">Total General</span>
+            <strong class="kpi-val" id="s2-total-kpi">S/ 0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-s2">
+        <!-- Panel izquierdo: Ruta y Estacionamiento -->
+        <div class="stack-col">
+          <article class="card">
+            <div class="card-header">
+              <h3>Lugar Seleccionado y Ruta</h3>
+              <select id="s2-market-select" class="select-control" aria-label="Cambiar mercado seleccionado"></select>
+            </div>
+
+            <div class="route-box" id="s2-route-details">
+              <!-- Renderizado dinámico -->
+            </div>
+
+            <div class="parking-calculator">
+              <h4>Detalle Separado de Estacionamiento</h4>
+              <div class="parking-row">
+                <label for="parking-hours-input">Tiempo estimado en tienda (horas):</label>
+                <input
+                  type="number"
+                  id="parking-hours-input"
+                  min="0.5"
+                  max="8"
+                  step="0.5"
+                  value="1.5"
+                />
+              </div>
+              <div class="parking-summary-card" id="s2-parking-breakdown">
+                <!-- Renderizado dinámico -->
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Beneficios y Descuentos Activos</h3>
+            </div>
+            <div id="s2-discount-box" class="discount-highlight"></div>
+          </article>
+        </div>
+
+        <!-- Panel derecho: Checklist de compra rápida por pasillo -->
+        <div class="stack-col">
+          <article class="card">
+            <div class="card-header">
+              <h3>Lista de Compra en Tienda (Ordenada por Pasillo)</h3>
+              <span class="badge-info" id="s2-progress-badge">0 / 0 listos</span>
+            </div>
+            <p class="helper-text">Marca los productos conforme los colocas en tu carrito:</p>
+
+            <div class="progress-bar-track" aria-hidden="true">
+              <div class="progress-bar-fill" id="s2-progress-bar" style="width: 0%"></div>
+            </div>
+
+            <ul class="shopping-checklist" id="s2-shopping-list"></ul>
+
+            <form id="s2-extra-item-form" class="inline-form">
+              <input
+                type="text"
+                id="s2-extra-name"
+                placeholder="Agregar producto extra en tienda..."
+                aria-label="Nombre de producto extra"
+              />
+              <input
+                type="number"
+                id="s2-extra-price"
+                placeholder="S/ 0.00"
+                step="0.5"
+                min="0.5"
+                class="price-mini-input"
+                aria-label="Precio en soles"
+              />
+              <button type="submit" class="btn-primary">+ Añadir</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 3: MODO ACCESIBLE (SEGMENTO 3 - ADULTOS MAYORES)           -->
+    <!-- =================================================================== -->
+    <section id="view-segment-3" class="view-panel accessible-mode" role="tabpanel" aria-labelledby="tab-3" hidden>
+      <div class="accessible-header">
+        <div>
+          <span class="mode-pill accessible-pill">MODO ACCESIBLE · LECTURA CLARA</span>
+          <h2>Asistente Fácil de Compras y Salud</h2>
+          <p class="accessible-lead">Botones grandes, lectura en voz alta y explicación sencilla de alimentos.</p>
+        </div>
+
+        <div class="voice-controls">
+          <button type="button" class="btn-voice primary-voice" id="btn-voice-search">
+            🎤 Búsqueda por Voz
+          </button>
+          <button type="button" class="btn-voice secondary-voice" id="btn-read-aloud">
+            🔊 Leer en Voz Alta
+          </button>
+        </div>
+      </div>
+
+      <div id="voice-feedback-banner" class="voice-banner" role="status" aria-live="polite">
+        Presiona <strong>"Búsqueda por Voz"</strong> para dictar un alimento o <strong>"Leer en Voz Alta"</strong> para escuchar el resumen.
+      </div>
+
+      <!-- Fila principal: Checkboxes grandes + Tarjeta de Glosarios al lado -->
+      <div class="accessible-grid-top">
+        <article class="card accessible-card">
+          <h3>¿Qué alimentos deseas evitar hoy?</h3>
+          <p class="accessible-sub">Marca las casillas grandes para adaptar tus recetas:</p>
+
+          <div class="big-checkbox-list" id="accessible-restrictions-list">
+            <label class="big-check-item">
+              <input type="checkbox" value="Harinas" class="restriction-checkbox" />
+              <span class="big-check-box" aria-hidden="true"></span>
+              <span class="big-check-text">Harinas</span>
+            </label>
+
+            <label class="big-check-item">
+              <input type="checkbox" value="Azúcares" class="restriction-checkbox" />
+              <span class="big-check-box" aria-hidden="true"></span>
+              <span class="big-check-text">Azúcares</span>
+            </label>
+
+            <label class="big-check-item">
+              <input type="checkbox" value="Salados" class="restriction-checkbox" />
+              <span class="big-check-box" aria-hidden="true"></span>
+              <span class="big-check-text">Salados</span>
+            </label>
+          </div>
+
+          <form id="accessible-add-form" class="accessible-add-box">
+            <label for="accessible-custom-input" class="accessible-label">Escribe otro alimento o nota:</label>
+            <div class="accessible-input-row">
+              <input
+                type="text"
+                id="accessible-custom-input"
+                placeholder="Ejemplo: Frituras o leche..."
+              />
+              <button type="submit" class="btn-accessible-add">+ Agregar (ESCRIBE)</button>
+            </div>
+          </form>
+
+          <ul id="accessible-custom-tags" class="accessible-tags-list"></ul>
+        </article>
+
+        <!-- Tarjeta de Glosarios al lado -->
+        <aside class="card accessible-card glossary-card" aria-label="Tarjeta de Glosarios">
+          <h3>📖 Glosarios (Explicación Sencilla)</h3>
+          <p class="accessible-sub">Guía rápida sobre qué evitar en tus compras:</p>
+          <div class="glossary-items" id="accessible-glossary-list">
+            <div class="glossary-item">
+              <h4>Harinas</h4>
+              <p>"Alimentos como trigo, avenas"</p>
+            </div>
+            <div class="glossary-item">
+              <h4>Azúcares</h4>
+              <p>"Altos en azúcar"</p>
+            </div>
+            <div class="glossary-item">
+              <h4>Salados</h4>
+              <p>"Evitar exceso de sal"</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Fila inferior: Ubicación y Asistente IA -->
+      <div class="accessible-grid-bottom">
+        <article class="card accessible-card">
+          <h3>📍 Ubicación y Ruta Cercana</h3>
+          <div id="s3-location-summary" class="accessible-location-box"></div>
+        </article>
+
+        <article class="card accessible-card ai-assistant-card">
+          <h3>🤖 Asistente IA de Apoyo</h3>
+          <p class="accessible-sub">Recomendación personalizada según tus cuidados marcados:</p>
+          <div id="s3-ai-response" class="ai-message-box"></div>
+          <div class="ai-quick-prompts">
+            <button type="button" class="btn-accessible-chip" data-prompt="receta">¿Qué puedo cocinar hoy?</button>
+            <button type="button" class="btn-accessible-chip" data-prompt="costo">¿Cuánto gastaré en total?</button>
+            <button type="button" class="btn-accessible-chip" data-prompt="ruta">¿Cómo llego al mercado?</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Prototipo UX/UI · Especialidad Human-Computer Interaction (HCI) · MercadoEnVivo Lima, Perú (S/)</p>
+    <button type="button" class="btn-link" id="reset-demo-btn">Restaurar datos iniciales</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+{
+  "appInfo": {
+    "name": "MercadoEnVivo Lima",
+    "currency": "S/",
+    "city": "Lima, Perú",
+    "version": "1.0.0"
+  },
+  "userPreferences": {
+    "defaultBudget": 120.0,
+    "tastes": [
+      "Criollo",
+      "Saludable",
+      "Rápido",
+      "Económico",
+      "Sin Gluten"
+    ],
+    "availableIngredients": [
+      {
+        "id": "ing-1",
+        "name": "Arroz blanco (1 kg)",
+        "category": "Granos",
+        "checked": true
+      },
+      {
+        "id": "ing-2",
+        "name": "Aceite vegetal",
+        "category": "Despensa",
+        "checked": true
+      },
+      {
+        "id": "ing-3",
+        "name": "Ajo molido y cebolla",
+        "category": "Verduras",
+        "checked": true
+      },
+      {
+        "id": "ing-4",
+        "name": "Sal y pimienta",
+        "category": "Condimentos",
+        "checked": true
+      },
+      {
+        "id": "ing-5",
+        "name": "Huevos (6 unid.)",
+        "category": "Proteínas",
+        "checked": false
+      },
+      {
+        "id": "ing-6",
+        "name": "Papa amarilla (1 kg)",
+        "category": "Tubérculos",
+        "checked": false
+      }
+    ]
+  },
+  "markets": [
+    {
+      "id": "mkt-magdalena",
+      "name": "Mercado Modelo de Magdalena",
+      "district": "Magdalena del Mar",
+      "type": "Mercado Tradicional",
+      "distanceKm": 1.8,
+      "estimatedTimeMin": 12,
+      "routeSummary": "Av. Brasil → Jr. Bolognesi (Ruta directa, tráfico fluido)",
+      "parking": {
+        "available": true,
+        "location": "Playa Municipal Jr. Castilla (a 1 cuadra)",
+        "hourlyRate": 4.0,
+        "estimatedHours": 1.5,
+        "totalCost": 6.0,
+        "spotsFree": 14
+      },
+      "discountTag": "15% dct. en verduras frescas antes de las 11:00 a.m.",
+      "priceMultiplier": 0.9
+    },
+    {
+      "id": "mkt-sanmiguel",
+      "name": "Mercado Municipal de San Miguel",
+      "district": "San Miguel",
+      "type": "Mercado Zonal",
+      "distanceKm": 2.4,
+      "estimatedTimeMin": 15,
+      "routeSummary": "Av. La Marina → Av. Universitaria → Calle 28 de Julio",
+      "parking": {
+        "available": true,
+        "location": "Estacionamiento Calle Libertad / Plaza San Miguel",
+        "hourlyRate": 5.0,
+        "estimatedHours": 1.5,
+        "totalCost": 7.5,
+        "spotsFree": 28
+      },
+      "discountTag": "Combo ahorro en tubérculos y frutas de estación",
+      "priceMultiplier": 0.95
+    },
+    {
+      "id": "mkt-surquillo",
+      "name": "Mercado N° 1 de Surquillo",
+      "district": "Surquillo",
+      "type": "Mercado Gastronómico",
+      "distanceKm": 5.6,
+      "estimatedTimeMin": 26,
+      "routeSummary": "Av. Javier Prado Oeste → Av. Paseo de la República → Jr. Narciso de la Colina",
+      "parking": {
+        "available": true,
+        "location": "Cochera Los Portales - Av. Ricardo Palma",
+        "hourlyRate": 6.5,
+        "estimatedHours": 1.5,
+        "totalCost": 9.75,
+        "spotsFree": 9
+      },
+      "discountTag": "2x1 en hierbas aromáticas y ajíes peruanos",
+      "priceMultiplier": 1.0
+    },
+    {
+      "id": "mkt-plazavea",
+      "name": "Supermercado Plaza Vea - Brasil",
+      "district": "Jesús María",
+      "type": "Supermercado",
+      "distanceKm": 3.1,
+      "estimatedTimeMin": 18,
+      "routeSummary": "Av. Simón Bolívar → Av. Brasil cdra. 15",
+      "parking": {
+        "available": true,
+        "location": "Sótano comercial (Gratis 1ra hora con compra > S/ 40)",
+        "hourlyRate": 3.5,
+        "estimatedHours": 1.0,
+        "totalCost": 0.0,
+        "spotsFree": 45
+      },
+      "discountTag": "20% dct. con Tarjeta Oh! en abarrotes seleccionados",
+      "priceMultiplier": 1.12
+    }
+  ],
+  "recipes": [
+    {
+      "id": "rec-lomo",
+      "name": "Lomo Saltado Clásico",
+      "tag": "Criollo",
+      "prepTime": "25 min",
+      "servings": 2,
+      "restrictions": [
+        "Salados"
+      ],
+      "ingredients": [
+        {
+          "name": "Carne de res picada (400g)",
+          "basePrice": 14.5,
+          "aisle": "Pasillo 1 - Carnes",
+          "inPantry": false
+        },
+        {
+          "name": "Tomate italiano (3 unid.)",
+          "basePrice": 2.8,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": false
+        },
+        {
+          "name": "Cebolla roja (2 unid.)",
+          "basePrice": 2.2,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": true
+        },
+        {
+          "name": "Papa amarilla (500g)",
+          "basePrice": 3.0,
+          "aisle": "Pasillo 2 - Tubérculos",
+          "inPantry": false
+        },
+        {
+          "name": "Sillao y vinagre tinto",
+          "basePrice": 3.5,
+          "aisle": "Pasillo 4 - Abarrotes",
+          "inPantry": false
+        }
+      ]
+    },
+    {
+      "id": "rec-aji",
+      "name": "Ají de Gallina Casero",
+      "tag": "Criollo",
+      "prepTime": "35 min",
+      "servings": 3,
+      "restrictions": [
+        "Harinas",
+        "Salados"
+      ],
+      "ingredients": [
+        {
+          "name": "Pechuga de pollo (500g)",
+          "basePrice": 11.0,
+          "aisle": "Pasillo 1 - Aves",
+          "inPantry": false
+        },
+        {
+          "name": "Ají amarillo fresco (250g)",
+          "basePrice": 2.5,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": false
+        },
+        {
+          "name": "Pan de molde o galleta soda",
+          "basePrice": 3.2,
+          "aisle": "Pasillo 3 - Panadería",
+          "inPantry": false
+        },
+        {
+          "name": "Leche evaporada (1 tarro)",
+          "basePrice": 4.2,
+          "aisle": "Pasillo 4 - Lácteos",
+          "inPantry": false
+        },
+        {
+          "name": "Papa blanca (500g)",
+          "basePrice": 2.2,
+          "aisle": "Pasillo 2 - Tubérculos",
+          "inPantry": false
+        }
+      ]
+    },
+    {
+      "id": "rec-quinoa",
+      "name": "Quinotto de Verduras y Pollo",
+      "tag": "Saludable",
+      "prepTime": "30 min",
+      "servings": 2,
+      "restrictions": [],
+      "ingredients": [
+        {
+          "name": "Quinua blanca perlada (500g)",
+          "basePrice": 6.5,
+          "aisle": "Pasillo 4 - Granos",
+          "inPantry": false
+        },
+        {
+          "name": "Filete de pollo (350g)",
+          "basePrice": 8.5,
+          "aisle": "Pasillo 1 - Aves",
+          "inPantry": false
+        },
+        {
+          "name": "Espinaca y zanahoria",
+          "basePrice": 3.4,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": false
+        },
+        {
+          "name": "Queso fresco bajo en sal (150g)",
+          "basePrice": 4.8,
+          "aisle": "Pasillo 4 - Lácteos",
+          "inPantry": false
+        }
+      ]
+    },
+    {
+      "id": "rec-causa",
+      "name": "Causa Limeña de Atún",
+      "tag": "Rápido",
+      "prepTime": "20 min",
+      "servings": 3,
+      "restrictions": [
+        "Salados"
+      ],
+      "ingredients": [
+        {
+          "name": "Papa amarilla (1 kg)",
+          "basePrice": 5.5,
+          "aisle": "Pasillo 2 - Tubérculos",
+          "inPantry": false
+        },
+        {
+          "name": "Filete de atún en agua (2 latas)",
+          "basePrice": 11.8,
+          "aisle": "Pasillo 4 - Conservas",
+          "inPantry": false
+        },
+        {
+          "name": "Palta fuerte (2 unid.)",
+          "basePrice": 5.0,
+          "aisle": "Pasillo 2 - Frutas",
+          "inPantry": false
+        },
+        {
+          "name": "Limón sutil (250g)",
+          "basePrice": 2.0,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": false
+        }
+      ]
+    },
+    {
+      "id": "rec-lentejas",
+      "name": "Guiso de Lentejas con Ensalada",
+      "tag": "Económico",
+      "prepTime": "30 min",
+      "servings": 3,
+      "restrictions": [],
+      "ingredients": [
+        {
+          "name": "Lenteja bebé (500g)",
+          "basePrice": 4.9,
+          "aisle": "Pasillo 4 - Menestras",
+          "inPantry": false
+        },
+        {
+          "name": "Tomate y pepino fresco",
+          "basePrice": 3.1,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": false
+        },
+        {
+          "name": "Huevos pardos (6 unid.)",
+          "basePrice": 5.2,
+          "aisle": "Pasillo 1 - Granja",
+          "inPantry": false
+        }
+      ]
+    },
+    {
+      "id": "rec-mazamorra",
+      "name": "Mazamorra Morada Tradicional",
+      "tag": "Criollo",
+      "prepTime": "40 min",
+      "servings": 4,
+      "restrictions": [
+        "Azúcares",
+        "Harinas"
+      ],
+      "ingredients": [
+        {
+          "name": "Maíz morado (500g)",
+          "basePrice": 3.5,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": false
+        },
+        {
+          "name": "Piña golden y manzana",
+          "basePrice": 5.8,
+          "aisle": "Pasillo 2 - Frutas",
+          "inPantry": false
+        },
+        {
+          "name": "Harina de camote / chuño",
+          "basePrice": 2.8,
+          "aisle": "Pasillo 4 - Abarrotes",
+          "inPantry": false
+        },
+        {
+          "name": "Azúcar rubia (500g)",
+          "basePrice": 2.6,
+          "aisle": "Pasillo 4 - Abarrotes",
+          "inPantry": false
+        }
+      ]
+    },
+    {
+      "id": "rec-ceviche",
+      "name": "Ceviche de Pescado Fresco",
+      "tag": "Sin Gluten",
+      "prepTime": "20 min",
+      "servings": 2,
+      "restrictions": [
+        "Salados"
+      ],
+      "ingredients": [
+        {
+          "name": "Filete de bonito o perico (450g)",
+          "basePrice": 13.5,
+          "aisle": "Pasillo 1 - Pescados",
+          "inPantry": false
+        },
+        {
+          "name": "Limón sutil (500g)",
+          "basePrice": 3.8,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": false
+        },
+        {
+          "name": "Camote amarillo y choclo",
+          "basePrice": 4.2,
+          "aisle": "Pasillo 2 - Tubérculos",
+          "inPantry": false
+        },
+        {
+          "name": "Culantro y ají limo",
+          "basePrice": 1.5,
+          "aisle": "Pasillo 2 - Verduras",
+          "inPantry": false
+        }
+      ]
+    }
+  ],
+  "accessibilityGlossary": [
+    {
+      "id": "Harinas",
+      "label": "Harinas",
+      "description": "Alimentos como trigo, avenas",
+      "tip": "Preferir tubérculos naturales como papa o camote sancochado."
+    },
+    {
+      "id": "Azúcares",
+      "label": "Azúcares",
+      "description": "Altos en azúcar",
+      "tip": "Evitar postres envasados, gaseosas y jugos azucarados."
+    },
+    {
+      "id": "Salados",
+      "label": "Salados",
+      "description": "Evitar exceso de sal",
+      "tip": "Reducir sillao, embutidos, caldos en cubo y snacks salados."
+    }
+  ]
+}
